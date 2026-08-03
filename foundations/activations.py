@@ -1,12 +1,17 @@
+import numpy as np
+from numpy.typing import NDArray
+
+
 class Solution:
-    def get_minimizer(self, iterations: int, learning_rate: float, init: int) ->    float:
-        minimizer = init
 
-        for _ in range(iterations):
-         der = 2 * minimizer 
-         minimizer = minimizer - learning_rate * der 
-
-        return round(minimizer, 5)
-
+    z = [-1.0, 0.0, 1.0, 2.0]
+    
+    def sigmoid(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
+        return np.round((1 / (1 + np.exp(-z))), 5)
 
         
+        
+
+    def relu(self, z: NDArray[np.float64]) -> NDArray[np.float64]:
+        return np.maximum(0 ,z)
+        pass
